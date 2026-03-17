@@ -48,6 +48,7 @@
   --color-btn: var(--btn);
   --color-delete: var(--delete);
   --color-delete-hover: var(--delete-hover);
+  --color-bg: var(--bg);
 }
 
 /* 폰트 */

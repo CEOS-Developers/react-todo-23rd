@@ -1,54 +1,54 @@
 import { useState } from "react";
-import Input from "../components/common/Input";
+import Header from "../components/common/Header";
 import TodoList from "../components/todo/TodoList";
+import Input from "../components/common/Input";
+import { formatDate } from "../types/date";
 import type { Todo as TodoType } from "../types/Todo";
 
 const Todo = () => {
+  const [selectedDate, setSelectedDate] = useState<string>(
+    formatDate(new Date()),
+  );
+
   const [todos, setTodos] = useState<TodoType[]>(() => {
-    // 이 함수는 컴포넌트가 처음 생성될 때 딱 한 번만 실행됩니다.
     const saved = localStorage.getItem("todos");
     return saved ? JSON.parse(saved) : [];
   });
 
-  // 2. 데이터 변경 시 저장 함수 (그대로 유지)
-  const saveAndSetTodos = (newTodos: TodoType[]) => {
-    setTodos(newTodos);
-    localStorage.setItem("todos", JSON.stringify(newTodos));
-  };
-
-  // 3. 할 일 추가
+  //   핸들러
   const handleAddTodo = (updatedTodos: TodoType[]) => {
     setTodos(updatedTodos);
   };
 
-  // 할 일 삭제/수정 (TodoList에 전달)
   const handleToggleTodo = (id: number) => {
     const updated = todos.map((t) =>
       t.id === id ? { ...t, completed: !t.completed } : t,
     );
-    saveAndSetTodos(updated);
+    setTodos(updated);
+    localStorage.setItem("todos", JSON.stringify(updated));
   };
 
   const handleDeleteTodo = (id: number) => {
     const updated = todos.filter((t) => t.id !== id);
-    saveAndSetTodos(updated);
+    setTodos(updated);
+    localStorage.setItem("todos", JSON.stringify(updated));
   };
 
   return (
-    <div className="max-w-md mx-auto min-h-screen flex flex-col p-6 bg-bg">
-      <h1 className="text-3xl font-bold text-text mb-8">Todo List</h1>
+    <div className="bg-bg max-w-full mx-auto min-h-screen flex flex-col p-6 bg-bg font-sans">
+      {/* 날짜 헤더: 현재 날짜 상태와 변경 함수 전달 */}
+      <Header selectedDate={selectedDate} onDateChange={setSelectedDate} />
 
-      {/* 리스트 영역 */}
-      <div className="flex-1 overflow-y-auto mb-4">
+      <div className="flex-1 overflow-y-auto mb-6 custom-scrollbar">
         <TodoList
           todos={todos}
+          currentPageDate={selectedDate}
           onToggle={handleToggleTodo}
           onDelete={handleDeleteTodo}
         />
       </div>
 
-      {/* 입력 영역 */}
-      <Input onAddTodo={handleAddTodo} />
+      <Input onAddTodo={handleAddTodo} currentPageDate={selectedDate} />
     </div>
   );
 };
