@@ -26,7 +26,7 @@ const Input = ({ onAddTodo, currentPageDate }: InputProps) => {
     const newTodo: Todo = {
       id: Date.now(),
       todo: todoText,
-      isImportant: false,
+      isImportant: isImportant,
       createdAt: currentPageDate,
       dueDate: dueDate ? formatDateToISO(dueDate) : null,
       completed: false,
@@ -48,11 +48,11 @@ const Input = ({ onAddTodo, currentPageDate }: InputProps) => {
   };
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="w-full mx-auto px-4 py-1 bg-container rounded-full shadow-sm focus-within:ring focus-within:ring-[1.5px] focus-within:ring-accent flex items-center gap-3">
+    <div className="absolute bottom-4 left-4 right-4">
+      <div className="w-full mx-auto px-4 py-1 bg-container rounded-full focus-within:ring focus-within:ring-[1.5px] focus-within:ring-accent flex items-center text-center gap-3">
         <button
           onClick={() => setIsImportant(!isImportant)}
-          className={`text-xl transition-colors ${isImportant ? "text-add" : "text-gray-300"}`}
+          className={`text-xl text-add `}
         >
           {isImportant ? "★" : "☆"}
         </button>

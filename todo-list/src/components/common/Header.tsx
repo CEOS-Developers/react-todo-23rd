@@ -16,7 +16,7 @@ const Header = ({ selectedDate, onDateChange }: HeaderProps) => {
   const isToday = formatDate(new Date()) === selectedDate;
 
   return (
-    <header className="flex flex-row gap-4 mb-8 items-center justify-around bg-container rounded-full">
+    <header className="absolute top-4 left-6 right-6 flex flex-row gap-4 items-center justify-around bg-container rounded-full">
       <h1 className="text-xl font-bold text-text">To Do</h1>
       <div className="flex items-center  justify-around p-2 gap-x-4 rounded-2xl ">
         <button

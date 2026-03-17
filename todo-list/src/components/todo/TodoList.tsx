@@ -1,10 +1,10 @@
 import TodoItem from "./TodoItem";
 import type { Todo } from "../../types/Todo";
-import { isVisibleOnDate } from "../../types/date";
+import { isVisibleOnDate, checkIsDDay } from "../../types/date";
 
 interface TodoListProps {
   todos: Todo[];
-  currentPageDate: string; // 현재 보고 있는 페이지 날짜 (예: "2024-03-20")
+  currentPageDate: string;
   onToggle: (id: number) => void;
   onDelete: (id: number) => void;
 }
@@ -15,34 +15,39 @@ const TodoList = ({
   onToggle,
   onDelete,
 }: TodoListProps) => {
-  // 0. 현재 페이지 날짜에 보여야 하는 데이터만 1차 필터링
+  // 1. 현재 날짜 페이지에 노출되어야 할 데이터 필터링
   const visibleTodos = todos.filter((todo) =>
     isVisibleOnDate(todo, currentPageDate),
   );
 
-  // 1. 아직 완료되지 않은 중요한 할 일 (최상단)
-  const importantPending = visibleTodos.filter(
-    (t) => t.isImportant && !t.completed,
-  );
+  // 2. [상단 핑크 구역] 마감 기한(dueDate)이 있는 할 일들
+  const timedTodos = visibleTodos
+    .filter((t) => t.dueDate !== null)
+    .sort((a, b) => {
+      // D-Day인 것을 최상단으로 올리기
+      const aIsDDay = checkIsDDay(a.dueDate, currentPageDate);
+      const bIsDDay = checkIsDDay(b.dueDate, currentPageDate);
+      if (aIsDDay && !bIsDDay) return -1;
+      if (!aIsDDay && bIsDDay) return 1;
+      // 그 외에는 최신순 정렬
+      return b.id - a.id;
+    });
 
-  // 2. 아직 완료되지 않은 일반 할 일
-  const normalPending = visibleTodos.filter(
-    (t) => !t.isImportant && !t.completed,
-  );
-
-  // 3. 이미 완료된 할 일 (맨 아래)
-  const completedTodos = visibleTodos.filter((t) => t.completed);
+  // 3. [하단 화이트 구역] 마감 기한이 없는 일반 할 일들
+  const dailyTodos = visibleTodos
+    .filter((t) => t.dueDate === null)
+    .sort((a, b) => b.id - a.id); // 최신순
 
   return (
-    <div className="flex flex-col gap-4">
-      {/* 🔥 중요 미션 영역 */}
-      {importantPending.length > 0 && (
-        <div className="flex flex-col gap-2">
-          {importantPending.map((todo) => (
+    <div className="flex flex-col gap-4 mt-16">
+      {/* 📅 [상단 섹션] 기한이 있는 할 일 (핑크 배경) */}
+      {timedTodos.length > 0 && (
+        <div className="bg-accent max-h-60 overflow-y-scroll rounded-[20px] p-4 flex flex-col gap-2">
+          {timedTodos.map((todo) => (
             <TodoItem
               key={todo.id}
               {...todo}
-              currentPageDate={currentPageDate} // 현재 날짜 전달
+              currentPageDate={currentPageDate}
               onToggle={onToggle}
               onDelete={onDelete}
             />
@@ -50,43 +55,27 @@ const TodoList = ({
         </div>
       )}
 
-      {/* 📝 일반 할 일 영역 */}
-      <div className="flex flex-col gap-2">
-        {normalPending.map((todo) => (
-          <TodoItem
-            key={todo.id}
-            {...todo}
-            currentPageDate={currentPageDate} // 현재 날짜 전달
-            onToggle={onToggle}
-            onDelete={onDelete}
-          />
-        ))}
+      {/* 📝 [하단 섹션] 오늘 할 일 (흰색 배경) */}
+      <div className="bg-white rounded-[20px] max-h-120 p-4 overflow-y-scroll flex flex-col gap-2 min-h-[300px]">
+        <h3 className="text-add font-bold text-sm mb-2">오늘 할 일</h3>
+        {dailyTodos.length > 0 ? (
+          <div className="flex flex-col gap-2">
+            {dailyTodos.map((todo) => (
+              <TodoItem
+                key={todo.id}
+                {...todo}
+                currentPageDate={currentPageDate}
+                onToggle={onToggle}
+                onDelete={onDelete}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="flex-1 flex items-center justify-center text-gray-300 text-sm py-20">
+            할 일이 비어 있어요!
+          </div>
+        )}
       </div>
-
-      {/* 🏁 완료된 항목 영역 */}
-      {completedTodos.length > 0 && (
-        <div className="flex flex-col gap-2 pt-4 border-t border-dashed border-accent/30">
-          <p className="text-[10px] font-bold text-text/30 px-2 uppercase tracking-widest">
-            Done
-          </p>
-          {completedTodos.map((todo) => (
-            <TodoItem
-              key={todo.id}
-              {...todo}
-              currentPageDate={currentPageDate} // 현재 날짜 전달
-              onToggle={onToggle}
-              onDelete={onDelete}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* 데이터가 없을 때 */}
-      {visibleTodos.length === 0 && (
-        <div className="text-center py-20">
-          <p className="text-text/30 font-medium">이날은 할 일이 없네요! ✨</p>
-        </div>
-      )}
     </div>
   );
 };

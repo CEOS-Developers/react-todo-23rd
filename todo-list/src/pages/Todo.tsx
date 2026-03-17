@@ -46,9 +46,8 @@ const Todo = () => {
           onToggle={handleToggleTodo}
           onDelete={handleDeleteTodo}
         />
+        <Input onAddTodo={handleAddTodo} currentPageDate={selectedDate} />
       </div>
-
-      <Input onAddTodo={handleAddTodo} currentPageDate={selectedDate} />
     </div>
   );
 };
