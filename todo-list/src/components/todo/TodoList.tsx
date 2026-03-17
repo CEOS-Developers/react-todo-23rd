@@ -1,56 +1,70 @@
-import { useState, useEffect } from "react";
 import TodoItem from "./TodoItem";
 import type { Todo } from "../../types/Todo";
 
-const TodoList = () => {
-  const [todos, setTodos] = useState<Todo[]>([
-    {
-      id: 1,
-      todo: "피그마 시안대로 UI 만들기",
-      completed: false,
-      isImportant: true, // 분홍색 영역에 떠야 함!
-    },
-    {
-      id: 2,
-      todo: "리액트 로직 구현하기",
-      completed: true,
-      dueDate: "3/20", // 날짜가 표시되어야 함!
-    },
-    {
-      id: 3,
-      todo: "맛있는 저녁 먹기",
-      completed: false,
-    },
-  ]);
+// Props 타입 정의
+interface TodoListProps {
+  todos: Todo[];
+  onToggle: (id: number) => void;
+  onDelete: (id: number) => void;
+}
 
-  useEffect(() => {
-    localStorage.setItem("dosa-todos", JSON.stringify(todos));
-  }, [todos]);
+const TodoList = ({ todos, onToggle, onDelete }: TodoListProps) => {
+  // 1. 아직 완료되지 않은 중요한 할 일 (최상단)
+  const importantPending: Todo[] = todos.filter(
+    (t) => t.isImportant && !t.completed,
+  );
 
-  const handleToggleTodo = (id: number) => {
-    setTodos((prev) =>
-      prev.map((todo) =>
-        todo.id === id
-          ? { ...todo, completed: !todo.completed }
-          : (todo as Todo),
-      ),
-    );
-  };
+  // 2. 아직 완료되지 않은 일반 할 일
+  const normalPending: Todo[] = todos.filter(
+    (t) => !t.isImportant && !t.completed,
+  );
 
-  const handleDeleteTodo = (id: number) => {
-    setTodos((prev) => prev.filter((todo) => todo.id !== id));
-  };
+  // 3. 이미 완료된 모든 할 일 (맨 아래로)
+  const completedTodos: Todo[] = todos.filter((t) => t.completed);
 
   return (
-    <div className="flex flex-col gap-2 p-4">
-      {todos.map((todo) => (
-        <TodoItem
-          key={todo.id}
-          {...todo} // 타입이 일치하므로 안전하게 전개 가능!
-          onToggle={handleToggleTodo}
-          onDelete={handleDeleteTodo}
-        />
-      ))}
+    <div className="flex flex-col gap-2">
+      {/* 🚀 중요 미션 영역 */}
+      {importantPending.length > 0 &&
+        importantPending.map((todo) => (
+          <TodoItem
+            key={todo.id}
+            {...todo}
+            onToggle={onToggle}
+            onDelete={onDelete}
+          />
+        ))}
+
+      {/* 📝 일반 할 일 영역 */}
+      <div className="flex flex-col gap-2">
+        {normalPending.length > 0 &&
+          normalPending.map((todo) => (
+            <TodoItem
+              key={todo.id}
+              {...todo}
+              onToggle={onToggle}
+              onDelete={onDelete}
+            />
+          ))}
+      </div>
+
+      {/* 🏁 완료된 항목 영역 (반투명 처리) */}
+      {completedTodos.length > 0 &&
+        completedTodos.map((todo) => (
+          <TodoItem
+            key={todo.id}
+            {...todo}
+            onToggle={onToggle}
+            onDelete={onDelete}
+          />
+        ))}
+
+      {/* 데이터가 없을 때 */}
+      {todos.length === 0 && (
+        <p className="text-center py-20 text-text/80 font-medium">
+          새로운 할 일을 추가해 보세요! ✨
+        </p>
+      )}
     </div>
   );
 };

@@ -38,41 +38,16 @@
   --delete-hover: #7b5e8c;
 }
 
-/* 4. 유틸리티 등록 */
-@layer utilities {
-  .bg-bg {
-    background-color: var(--bg);
-  }
-  .text-text {
-    color: var(--text);
-  }
-  .text-add {
-    color: var(--add);
-  }
-  .bg-container {
-    background-color: var(--container);
-  }
-  .bg-btn {
-    background-color: var(--btn);
-  }
-  .bg-accent {
-    background-color: var(--accent);
-  }
-  .border-accent {
-    border-color: var(--accent);
-  }
-  .bg-delete {
-    background-color: var(--delete);
-  }
-  .hover\:bg-delete-hover:hover {
-    background-color: var(--delete-hover);
-  }
-  .bg-add {
-    background-color: var(--add);
-  }
-  .hover\:bg-add-hover:hover {
-    background-color: var(--add-hover);
-  }
+@theme {
+  /* v4에서는 @theme 블록 안에 정의해야 ring-accent 처럼 쓸 수 있습니다 */
+  --color-accent: var(--accent);
+  --color-add: var(--add);
+  --color-add-hover: var(--add-hover);
+  --color-text: var(--text);
+  --color-container: var(--container);
+  --color-btn: var(--btn);
+  --color-delete: var(--delete);
+  --color-delete-hover: var(--delete-hover);
 }
 
 /* 폰트 */
