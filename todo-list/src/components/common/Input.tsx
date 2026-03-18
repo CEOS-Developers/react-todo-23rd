@@ -48,7 +48,7 @@ const Input = ({ onAddTodo, currentPageDate }: InputProps) => {
   };
 
   return (
-    <div className="absolute bottom-4 left-4 right-4">
+    <div className="">
       <div className="w-full mx-auto px-4 py-1 bg-container rounded-full focus-within:ring focus-within:ring-[1.5px] focus-within:ring-accent flex items-center text-center gap-3">
         <button
           onClick={() => setIsImportant(!isImportant)}

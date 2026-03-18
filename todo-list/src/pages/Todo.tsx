@@ -4,6 +4,7 @@ import TodoList from "../components/todo/TodoList";
 import Input from "../components/common/Input";
 import { formatDate } from "../types/date";
 import type { Todo as TodoType } from "../types/Todo";
+import SideSection from "../components/calender/SideSection";
 
 const Todo = () => {
   const [selectedDate, setSelectedDate] = useState<string>(
@@ -35,18 +36,29 @@ const Todo = () => {
   };
 
   return (
-    <div className="bg-bg max-w-full mx-auto min-h-screen flex flex-col p-6 bg-bg font-sans">
+    <div className="bg-bg max-w-full mx-auto h-screen flex flex-col p-6 bg-bg font-sans">
       {/* 날짜 헤더: 현재 날짜 상태와 변경 함수 전달 */}
       <Header selectedDate={selectedDate} onDateChange={setSelectedDate} />
 
-      <div className="flex-1 overflow-y-auto mb-6 custom-scrollbar">
-        <TodoList
-          todos={todos}
-          currentPageDate={selectedDate}
-          onToggle={handleToggleTodo}
-          onDelete={handleDeleteTodo}
-        />
-        <Input onAddTodo={handleAddTodo} currentPageDate={selectedDate} />
+      <div className="flex flex-r justify-between gap-4 mt-16 flex-1 min-h-0">
+        <div className="flex-1 max-w-274 flex flex-col min-h-0">
+          {/* flex-1 min-h-0 추가 → 남은 공간 전부 차지 */}
+          <div className="flex-1 min-h-0">
+            <TodoList
+              todos={todos}
+              currentPageDate={selectedDate}
+              onToggle={handleToggleTodo}
+              onDelete={handleDeleteTodo}
+            />
+          </div>
+          {/* shrink-0 → 항상 하단 고정 */}
+          <div className="shrink-0">
+            <Input onAddTodo={handleAddTodo} currentPageDate={selectedDate} />
+          </div>
+        </div>
+        <div className="flex w-100 justify-center items-center ">
+          <SideSection />
+        </div>
       </div>
     </div>
   );
