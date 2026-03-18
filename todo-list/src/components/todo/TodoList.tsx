@@ -1,6 +1,6 @@
 import TodoItem from "./TodoItem";
 import type { Todo } from "../../types/Todo";
-import { isVisibleOnDate, checkIsDDay } from "../../types/date";
+import { isVisibleOnDate, checkIsDDay } from "../../utils/date";
 
 interface TodoListProps {
   todos: Todo[];
