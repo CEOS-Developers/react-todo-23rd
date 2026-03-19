@@ -21,9 +21,11 @@
     --text: #e0e0ff;
     --container: #252a41;
     --btn: #3f51b5;
-    --accent: #7986cb;
+    --accent: #6874ad;
     --delete: #a180ad;
     --delete-hover: #7b5e8c;
+    --add: #67beb5;
+    --add-hover: #409c93;
   }
 }
 
@@ -33,9 +35,11 @@
   --text: #e0e0ff;
   --container: #252a41;
   --btn: #3f51b5;
-  --accent: #7986cb;
+  --accent: #6874ad;
   --delete: #a180ad;
   --delete-hover: #7b5e8c;
+  --add: #67beb5;
+  --add-hover: #409c93;
 }
 
 @theme {

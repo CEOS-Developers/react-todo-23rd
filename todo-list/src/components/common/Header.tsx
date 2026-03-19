@@ -59,7 +59,7 @@ const Header = ({ selectedDate, onDateChange, todos }: HeaderProps) => {
         <h1 className="text-2xl text-text font-text tracking-tight">Todo</h1>
         <span className="text-sm font-bold text-add ">{currentMonth}월</span>
       </div>
-      <div className="bg-white/50 rounded-full p-2 overflow-hidden mb-4">
+      <div className="bg-container/50 rounded-full p-2 overflow-hidden mb-4">
         <div
           key={selectedDate}
           className={`flex justify-around items-center ${directionClass}`}
@@ -78,7 +78,7 @@ const Header = ({ selectedDate, onDateChange, todos }: HeaderProps) => {
               </span>
 
               <div
-                className={`w-10 h-10 flex items-center justify-center rounded-full font-black text-sm
+                className={`w-10 h-10 flex items-center justify-center rounded-full text-text text-sm
                                     ${day.isTarget && " bg-add text-container  "}
                 ${day.isToday && " bg-accent text-container  "}                `}
               >

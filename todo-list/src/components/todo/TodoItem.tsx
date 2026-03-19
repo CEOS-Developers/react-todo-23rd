@@ -33,7 +33,9 @@ const TodoItem = ({
         {completed && "✓"}
       </button>
 
-      <h2 className={`flex-1 font-medium ${completed ? "line-through" : ""}`}>
+      <h2
+        className={`flex-1 text-text font-medium ${completed ? "line-through" : ""}`}
+      >
         {todo}
       </h2>
 
