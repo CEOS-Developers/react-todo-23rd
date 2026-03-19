@@ -15,11 +15,24 @@ function App() {
     const newTodo = {
       id: Date.now(),
       text: inputValue,
+      completed: false,
       date: formatDateKey(selectedDate)
     };
 
     setTodos((prev) => [...prev, newTodo]);
     setInputValue('');
+  };
+
+  const handleToggleTodo = (id) => {
+    setTodos((prev) =>
+      prev.map((todo) =>
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo
+      )
+    );
+  };
+
+  const handleDeleteTodo = (id) => {
+    setTodos((prev) => prev.filter((todo) => todo.id !== id));
   };
 
   const filteredTodos = useMemo(() => {
@@ -43,7 +56,11 @@ function App() {
           onAddTodo={handleAddTodo}
         />
 
-        <TodoList todos={filteredTodos} />
+        <TodoList
+          todos={filteredTodos}
+          onToggleTodo={handleToggleTodo}
+          onDeleteTodo={handleDeleteTodo}
+        />
       </div>
     </div>
   );
