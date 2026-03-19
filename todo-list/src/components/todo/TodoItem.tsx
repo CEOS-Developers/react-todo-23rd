@@ -1,5 +1,5 @@
 import type { Todo } from "../../types/Todo";
-import { checkIsDDay } from "../../utils/date";
+import { checkIsDDay } from "../../types/date";
 
 type TodoItemProps = Todo & {
   currentPageDate: string;

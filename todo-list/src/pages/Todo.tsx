@@ -2,7 +2,7 @@ import { useState } from "react";
 import Header from "../components/common/Header";
 import TodoList from "../components/todo/TodoList";
 import Input from "../components/common/Input";
-import { formatDate } from "../utils/date";
+import { formatDate } from "../types/date";
 import type { Todo as TodoType } from "../types/Todo";
 import SideSection from "../components/calender/SideSection";
 
@@ -61,7 +61,11 @@ const Todo = () => {
           </div>
         </div>
         <div className="flex w-100 justify-center items-center ">
-          <SideSection />
+          <SideSection
+            todos={todos}
+            selectedDate={selectedDate}
+            onDateChange={setSelectedDate}
+          />
         </div>
       </div>
     </div>

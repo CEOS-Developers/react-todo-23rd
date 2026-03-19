@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import type { Todo } from "../../types/Todo";
-import { formatDateToISO } from "../../utils/date";
+import { formatDateToISO } from "../../types/date";
 
 interface InputProps {
   onAddTodo: (updatedTodos: Todo[]) => void;
