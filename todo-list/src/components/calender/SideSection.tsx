@@ -18,8 +18,6 @@ const SideSection = ({ todos, selectedDate }: SideSectionProps) => {
   useEffect(() => {
     if (theme === "blueberry") {
       document.documentElement.setAttribute("data-theme", "blueberry");
-    } else if (theme === "mint") {
-      document.documentElement.setAttribute("data-theme", "mint");
     } else {
       document.documentElement.removeAttribute("data-theme");
     }

@@ -49,16 +49,42 @@ const Header = ({ selectedDate, onDateChange, todos }: HeaderProps) => {
     onDateChange(newDate); // 부모에게 새 날짜 알림
   };
 
+  //   오늘로 돌아가기
+  const goToToday = () => {
+    if (selectedDate === todayStr) return; // 이미 오늘이면 무시
+    setPrevDate(selectedDate);
+    onDateChange(todayStr);
+  };
+  const isSelectedToday = selectedDate === todayStr;
+
   // 2. 방향 결정: 새 날짜가 이전 날짜보다 크면 '미래(왼쪽으로 밀기)'
   const directionClass =
     selectedDate > prevDate ? "animate-slide-left" : "animate-slide-right";
 
   return (
     <header className="flex flex-col gap-6 overflow-hidden text-2xl text-text font-bold ">
-      <div className="flex items-baseline gap-4 px-2">
-        <h1 className="text-2xl text-text font-text tracking-tight">Todo</h1>
-        <span className="text-sm font-bold text-add ">{currentMonth}월</span>
-      </div>
+      <div className="flex items-center justify-between px-2">
+        <div className="flex items-baseline gap-2">
+          <h1 className="text-2xl text-text font-black italic tracking-tight">
+            Todo
+          </h1>
+          <span className="text-sm font-bold text-add opacity-80">
+            {currentMonth}월
+          </span>
+        </div>
+
+        <button
+          onClick={goToToday}
+          className={`text-[10px] font-bold px-3 py-1 rounded-full transition-all duration-300
+            ${
+              isSelectedToday
+                ? "bg-text/5 text-text/30 cursor-default"
+                : "bg-add/10 text-add hover:bg-add hover:text-white shadow-sm active:scale-95"
+            }`}
+        >
+          오늘로 돌아가기
+        </button>
+      </div>{" "}
       <div className="bg-container/50 rounded-full p-2 overflow-hidden mb-4">
         <div
           key={selectedDate}
