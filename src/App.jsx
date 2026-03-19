@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Header from './components/Header';
 import TodoInput from './components/TodoInput';
+import TodoList from './components/TodoList';
 import { formatDateKey } from './utils/date';
 
 function App() {
@@ -14,13 +15,17 @@ function App() {
     const newTodo = {
       id: Date.now(),
       text: inputValue,
-      completed: false,
       date: formatDateKey(selectedDate)
     };
 
     setTodos((prev) => [...prev, newTodo]);
     setInputValue('');
   };
+
+  const filteredTodos = useMemo(() => {
+    const dateKey = formatDateKey(selectedDate);
+    return todos.filter((todo) => todo.date === dateKey);
+  }, [todos, selectedDate]);
 
   return (
     <div className="min-h-screen bg-sky-100 px-4 py-6 text-stone-900">
@@ -37,6 +42,8 @@ function App() {
           setSelectedDate={setSelectedDate}
           onAddTodo={handleAddTodo}
         />
+
+        <TodoList todos={filteredTodos} />
       </div>
     </div>
   );
