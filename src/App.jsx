@@ -42,17 +42,32 @@ function App() {
     return todos.filter((todo) => todo.date === dateKey);
   }, [todos, selectedDate]);
 
+  const weeklyStats = useMemo(() => {
+    const labels = ['월', '화', '수', '목', '금', '토', '일'];
+
+    return labels.map((label, index) => {
+      const count = todos.filter((todo) => {
+        if (!todo.completed) return false;
+
+        const day = new Date(todo.date).getDay();
+        const convertedDay = day === 0 ? 6 : day - 1;
+
+        return convertedDay === index;
+      }).length;
+
+      return { label, count };
+    });
+  }, [todos]);
+
   return (
     <div className="min-h-screen bg-sky-100 px-4 py-6 text-stone-900">
       <Sidebar
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
+        weeklyStats={weeklyStats}
       />
 
-      <button
-        onClick={() => setIsSidebarOpen(true)}
-        className="text-3xl"
-      >
+      <button onClick={() => setIsSidebarOpen(true)} className="text-3xl">
         ☰
       </button>
 
