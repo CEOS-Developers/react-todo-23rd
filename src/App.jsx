@@ -1,7 +1,15 @@
+import { useState } from 'react';
+import Header from './components/Header';
+
 function App() {
+  const [selectedDate, setSelectedDate] = useState(new Date());
+
   return (
     <div>
-      <h1>Todo App</h1>
+      <Header
+        selectedDate={selectedDate}
+        setSelectedDate={setSelectedDate}
+      />
     </div>
   );
 }
