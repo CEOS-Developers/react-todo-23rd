@@ -2,12 +2,14 @@ import { useMemo, useState } from 'react';
 import Header from './components/Header';
 import TodoInput from './components/TodoInput';
 import TodoList from './components/TodoList';
+import Sidebar from './components/Sidebar';
 import { formatDateKey } from './utils/date';
 
 function App() {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [inputValue, setInputValue] = useState('');
   const [todos, setTodos] = useState([]);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const handleAddTodo = () => {
     if (!inputValue.trim()) return;
@@ -42,6 +44,18 @@ function App() {
 
   return (
     <div className="min-h-screen bg-sky-100 px-4 py-6 text-stone-900">
+      <Sidebar
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+      />
+
+      <button
+        onClick={() => setIsSidebarOpen(true)}
+        className="text-3xl"
+      >
+        ☰
+      </button>
+
       <div className="mx-auto max-w-2xl">
         <Header
           selectedDate={selectedDate}
