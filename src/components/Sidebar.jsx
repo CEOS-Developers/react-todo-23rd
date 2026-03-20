@@ -1,4 +1,4 @@
-function Sidebar({ isOpen, onClose, weeklyStats }) {
+function Sidebar({ isOpen, onClose, weeklyStats, todayIndex }) {
   return (
     <div
       className={`fixed left-0 top-0 z-50 h-full w-72 bg-white p-6 shadow-lg transition-transform duration-300 ${
@@ -14,9 +14,11 @@ function Sidebar({ isOpen, onClose, weeklyStats }) {
       <h2 className="mb-8 text-3xl font-bold">Weekly Progress 📅</h2>
 
       <div className="space-y-3 text-sm">
-        {weeklyStats.map((item) => (
+        {weeklyStats.map((item, index) => (
           <div key={item.label}>
-            {item.label} | {item.count}개 완료
+            {index === todayIndex
+              ? `Today(${item.label}) | ${item.count}개 완료`
+              : `${item.label} | ${item.count}개 완료`}
           </div>
         ))}
       </div>

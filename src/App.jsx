@@ -45,24 +45,27 @@ function App() {
   const weeklyStats = useMemo(() => {
     const labels = ['월', '화', '수', '목', '금', '토', '일'];
     const today = new Date();
-  
+
     const currentWeekTodos = todos.filter((todo) =>
       isDateInCurrentWeek(todo.date, today)
     );
-  
+
     return labels.map((label, index) => {
       const count = currentWeekTodos.filter((todo) => {
         if (!todo.completed) return false;
-  
+
         const day = new Date(todo.date).getDay();
         const convertedDay = day === 0 ? 6 : day - 1;
-  
+
         return convertedDay === index;
       }).length;
-  
+
       return { label, count };
     });
   }, [todos]);
+
+  const todayDay = new Date().getDay();
+  const todayIndex = todayDay === 0 ? 6 : todayDay - 1;
 
   return (
     <div className="min-h-screen bg-[#aec6db] px-4 py-6 text-stone-900">
@@ -70,6 +73,7 @@ function App() {
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
         weeklyStats={weeklyStats}
+        todayIndex={todayIndex}
       />
 
       <button onClick={() => setIsSidebarOpen(true)} className="text-3xl">
