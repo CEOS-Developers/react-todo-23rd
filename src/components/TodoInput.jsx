@@ -28,15 +28,15 @@ function TodoInput({
         className="flex-1 px-4 py-3 outline-none"
       />
 
-      <label className="cursor-pointer px-3 text-lg">
-        📅
+      <div className="relative flex items-center justify-center px-3">
+        <span className="pointer-events-none text-lg">🗓️</span>
         <input
           type="date"
           value={getInputDateValue(selectedDate)}
           onChange={handleDateChange}
-          className="hidden"
+          className="absolute left-0 top-0 h-full w-full cursor-pointer opacity-0"
         />
-      </label>
+      </div>
 
       <button
         onClick={onAddTodo}
