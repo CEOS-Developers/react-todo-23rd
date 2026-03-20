@@ -42,6 +42,9 @@ function App() {
     return todos.filter((todo) => todo.date === dateKey);
   }, [todos, selectedDate]);
 
+  const todoCount = filteredTodos.length;
+  const doneCount = filteredTodos.filter((todo) => todo.completed).length;
+
   const weeklyStats = useMemo(() => {
     const labels = ['월', '화', '수', '목', '금', '토', '일'];
     const today = new Date();
@@ -93,6 +96,15 @@ function App() {
           setSelectedDate={setSelectedDate}
           onAddTodo={handleAddTodo}
         />
+
+        <div className="mt-3 flex justify-end gap-2 text-sm font-semibold">
+          <span className="rounded-full bg-white px-3 py-1 shadow-sm">
+            Todo {todoCount}
+          </span>
+          <span className="rounded-full bg-white px-3 py-1 shadow-sm">
+            Done {doneCount}
+          </span>
+        </div>
 
         <TodoList
           todos={filteredTodos}
