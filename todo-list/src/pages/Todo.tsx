@@ -4,7 +4,7 @@ import TodoList from "../components/todo/TodoList";
 import Input from "../components/common/Input";
 import { formatDate } from "../utils/date";
 import type { Todo as TodoType } from "../types/Todo";
-import SideSection from "../components/calender/SideSection";
+import SideSection from "../components/todo/SideSection";
 
 const Todo = () => {
   const [selectedDate, setSelectedDate] = useState<string>(
