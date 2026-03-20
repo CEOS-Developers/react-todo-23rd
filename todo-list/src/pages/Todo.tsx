@@ -19,6 +19,7 @@ const Todo = () => {
   //   핸들러
   const handleAddTodo = (updatedTodos: TodoType[]) => {
     setTodos(updatedTodos);
+    localStorage.setItem("todos", JSON.stringify(updatedTodos));
   };
 
   const handleToggleTodo = (id: number) => {

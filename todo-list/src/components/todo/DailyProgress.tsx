@@ -1,5 +1,6 @@
 import { isVisibleOnDate } from "../../utils/date";
 import type { Todo } from "../../types/Todo";
+import { useMemo } from "react";
 
 const DailyProgress = ({
   todos,
@@ -8,23 +9,25 @@ const DailyProgress = ({
   todos: Todo[];
   selectedDate: string;
 }) => {
-  // 오늘 보여야 할 할 일들 필터링
-  const dailyOnes = todos.filter((t) => isVisibleOnDate(t, selectedDate));
-  const total = dailyOnes.filter(
-    (t) => t.dueDate === selectedDate || t.dueDate === null,
-  ).length;
-  const completed = dailyOnes.filter((t) => {
-    return (t.dueDate === selectedDate || t.dueDate === null) && t.completed;
-  }).length;
+  const stats = useMemo(() => {
+    const dailyOnes = todos.filter((t) => isVisibleOnDate(t, selectedDate));
 
-  // 퍼센트 계산 (0으로 나누기 방지)
-  const percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
+    // 한 번 순회하면서 total, completed 동시에 카운트
+    const { total, completed } = dailyOnes.reduce(
+      (acc, t) => {
+        const isRelevant = t.dueDate === selectedDate || t.dueDate === null;
+        if (!isRelevant) return acc;
+        return {
+          total: acc.total + 1,
+          completed: acc.completed + (t.completed ? 1 : 0),
+        };
+      },
+      { total: 0, completed: 0 },
+    );
 
-  console.log("선택된 날짜:", selectedDate);
-  console.log(
-    "필터링된 목록:",
-    dailyOnes.map((t) => t.dueDate),
-  );
+    const percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
+    return { total, completed, percentage };
+  }, [todos, selectedDate]);
 
   return (
     <div className="bg-container p-4 flex flex-col gap-4">
@@ -33,7 +36,7 @@ const DailyProgress = ({
           오늘의 ToDo 진행률
         </span>
         <span className="text-md font-bold text-add px-3 rounded-full">
-          {percentage}%
+          {stats.percentage}%
         </span>
       </div>
 
@@ -41,12 +44,12 @@ const DailyProgress = ({
       <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
         <div
           className="h-full bg-add transition-all duration-1000 ease-out shadow-[0_0_10px_rgba(255,133,119,0.3)]"
-          style={{ width: `${percentage}%` }}
+          style={{ width: `${stats.percentage}%` }}
         />
       </div>
 
       <p className="text-[11px] text-text font-medium text-right">
-        {completed} / {total} 완료
+        {stats.completed} / {stats.total} 완료
       </p>
     </div>
   );
