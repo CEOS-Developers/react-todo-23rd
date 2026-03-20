@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { formatDate, isVisibleOnDate } from "../../types/date";
+import { formatDate, isVisibleOnDate } from "../../utils/date";
 import type { Todo } from "../../types/Todo";
 
 interface HeaderProps {

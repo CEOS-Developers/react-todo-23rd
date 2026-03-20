@@ -1,4 +1,4 @@
-import { isVisibleOnDate } from "../../types/date";
+import { isVisibleOnDate } from "../../utils/date";
 import type { Todo } from "../../types/Todo";
 
 const DailyProgress = ({

@@ -1,4 +1,4 @@
-import type { Todo } from "./Todo";
+import type { Todo } from "../types/Todo";
 
 // 1. Date 객체를 "YYYY-MM-DD" 문자열로 변환
 export const formatDateToISO = (date: Date): string => {

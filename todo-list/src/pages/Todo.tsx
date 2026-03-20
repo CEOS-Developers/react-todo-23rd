@@ -2,7 +2,7 @@ import { useState } from "react";
 import Header from "../components/common/Header";
 import TodoList from "../components/todo/TodoList";
 import Input from "../components/common/Input";
-import { formatDate } from "../types/date";
+import { formatDate } from "../utils/date";
 import type { Todo as TodoType } from "../types/Todo";
 import SideSection from "../components/calender/SideSection";
 
