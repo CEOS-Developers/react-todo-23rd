@@ -3,7 +3,7 @@ import Header from './components/Header';
 import TodoInput from './components/TodoInput';
 import TodoList from './components/TodoList';
 import Sidebar from './components/Sidebar';
-import { formatDateKey } from './utils/date';
+import { formatDateKey, isDateInCurrentWeek } from './utils/date';
 
 function App() {
   const [selectedDate, setSelectedDate] = useState(new Date());
@@ -44,23 +44,28 @@ function App() {
 
   const weeklyStats = useMemo(() => {
     const labels = ['월', '화', '수', '목', '금', '토', '일'];
-
+    const today = new Date();
+  
+    const currentWeekTodos = todos.filter((todo) =>
+      isDateInCurrentWeek(todo.date, today)
+    );
+  
     return labels.map((label, index) => {
-      const count = todos.filter((todo) => {
+      const count = currentWeekTodos.filter((todo) => {
         if (!todo.completed) return false;
-
+  
         const day = new Date(todo.date).getDay();
         const convertedDay = day === 0 ? 6 : day - 1;
-
+  
         return convertedDay === index;
       }).length;
-
+  
       return { label, count };
     });
   }, [todos]);
 
   return (
-    <div className="min-h-screen bg-sky-100 px-4 py-6 text-stone-900">
+    <div className="min-h-screen bg-[#aec6db] px-4 py-6 text-stone-900">
       <Sidebar
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
