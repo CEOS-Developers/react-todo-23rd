@@ -159,7 +159,7 @@
   animation: slideRight 0.3s ease-out;
 }
 
-/* 캘린더 팝업 띨롱 애니메이션 */
+/* 캘린더 팝업 애니메이션 */
 @keyframes popUp {
   0%   { transform: scale(0.75) translateY(12px); opacity: 0; }
   60%  { transform: scale(1.04) translateY(-4px); opacity: 1; }
