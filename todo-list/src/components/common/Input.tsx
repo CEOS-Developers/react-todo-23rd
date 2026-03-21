@@ -1,0 +1,93 @@
+import React, { useState } from "react";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import type { Todo } from "../../types/Todo";
+import { formatDateToISO } from "../../utils/date";
+
+interface InputProps {
+  onAddTodo: (updatedTodos: Todo[]) => void;
+  currentPageDate: string; // 현재 보고 있는 페이지 날짜 전달받음
+}
+
+const Input = ({ onAddTodo, currentPageDate }: InputProps) => {
+  const [todoText, setTodoText] = useState("");
+  const [isImportant, setIsImportant] = useState(false);
+  const [dueDate, setDueDate] = useState<Date | null>(null);
+  const [showDatePicker, setShowDatePicker] = useState(false);
+
+  const handleContextMenu = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setShowDatePicker(!showDatePicker);
+  };
+
+  const handleSubmit = () => {
+    if (!todoText.trim()) return;
+
+    const newTodo: Todo = {
+      id: Date.now(),
+      todo: todoText,
+      isImportant: isImportant,
+      createdAt: currentPageDate,
+      dueDate: dueDate ? formatDateToISO(dueDate) : null,
+      completed: false,
+    };
+
+    const savedTodos: Todo[] = JSON.parse(
+      localStorage.getItem("todos") || "[]",
+    );
+    const updatedTodos = [newTodo, ...savedTodos];
+
+    localStorage.setItem("todos", JSON.stringify(updatedTodos));
+    onAddTodo(updatedTodos);
+
+    // Reset
+    setTodoText("");
+    setIsImportant(false);
+    setDueDate(null);
+    setShowDatePicker(false);
+  };
+
+  return (
+    <div className="relative">
+      <div className="w-full mx-auto px-4 py-1 bg-container rounded-full focus-within:ring focus-within:ring-[1.5px] focus-within:ring-accent flex items-center text-center gap-3">
+        <button
+          onClick={() => setIsImportant(!isImportant)}
+          className={`text-xl text-add `}
+        >
+          {isImportant ? "★" : "☆"}
+        </button>
+
+        <input
+          type="text"
+          value={todoText}
+          onChange={(e) => setTodoText(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+          className="flex-1 bg-transparent text-text focus:outline-none py-2"
+          placeholder="오늘의 할 일은?"
+        />
+
+        <button
+          onClick={handleSubmit}
+          onContextMenu={handleContextMenu}
+          className="bg-add text-white px-4 py-1 rounded-full text-sm hover:bg-add-hover transition-colors"
+        >
+          등록
+        </button>
+      </div>
+
+      {showDatePicker && (
+        <div className="date-picker-popup absolute bottom-full right-0 mb-2 flex flex-col items-center p-3 rounded-2xl z-50">
+          <p className="text-[11px] font-bold text-text mb-2">마감 기한 선택</p>
+          <DatePicker
+            selected={dueDate}
+            onChange={(date: Date | null) => setDueDate(date)}
+            inline
+            minDate={new Date()}
+          />
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default Input;
