@@ -48,7 +48,7 @@ const Input = ({ onAddTodo, currentPageDate }: InputProps) => {
   };
 
   return (
-    <div className="">
+    <div className="relative">
       <div className="w-full mx-auto px-4 py-1 bg-container rounded-full focus-within:ring focus-within:ring-[1.5px] focus-within:ring-accent flex items-center text-center gap-3">
         <button
           onClick={() => setIsImportant(!isImportant)}
@@ -76,7 +76,7 @@ const Input = ({ onAddTodo, currentPageDate }: InputProps) => {
       </div>
 
       {showDatePicker && (
-        <div className="flex flex-col items-center p-3 bg-white rounded-2xl shadow-xl animate-in fade-in slide-in-from-top-2 z-10">
+        <div className="date-picker-popup absolute bottom-full right-0 mb-2 flex flex-col items-center p-3 rounded-2xl z-50">
           <p className="text-[11px] font-bold text-text mb-2">마감 기한 선택</p>
           <DatePicker
             selected={dueDate}
