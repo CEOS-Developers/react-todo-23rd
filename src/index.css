@@ -8,11 +8,15 @@
 }
 
 @theme {
-  --font-pretendard: "Pretendard Variable", -apple-system, sans-serif;
+  --font-sans: "Pretendard Variable", -apple-system, sans-serif;
 
   /* 색상 */
   --color-bg: #9bbbd4;
   --color-text-brown: #3a1d1d;
   --color-bg-yellow: #f7e600;
   --color-text-gray: #808080;
+}
+
+body {
+  background-color: var(--color-bg);
 }
